@@ -1,0 +1,7 @@
+# NPC unified head prototype — 2026-12-23 (not accepted)
+
+An isolated one-character experiment replaced the existing face skin shell with an original unified ring-based surface, using authored cross-section controls, continuous facial relief and normals, and cached local geometry. The sample mesh used 40 angular sectors and 34 vertical bands (2,720 triangles). Existing eye/lip animation and hair geometry were retained. No gameplay, damage or AI changes, and no copied assets.
+
+Verification: 1280×720 hidden studio test completed with exit code 0; existing gait blend and joint-pose checks passed. Matching game-rendered close views were captured before and after toggling the prototype. The new surface removes the patch-like beard but produces a blocky nose, flattened facial silhouette and poorly defined ears. Despite technical success, the visual result is worse than the previous head and does not meet the intended quality. The experiment is rejected; the prior accepted source was restored and both source hashes matched the backups. The accepted test build remains the previous face pass. No FPS benchmark was performed.
+
+Next recommendation: author a proper connected human head mesh in Blender with deliberate eye, nose, mouth and ear edge loops, then integrate and compare the actual model before broad rollout. The procedural ring experiment is not a substitute for authored facial topology.
