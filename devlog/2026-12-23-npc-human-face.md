@@ -1,0 +1,5 @@
+# NPC face silhouette — 2026-12-23
+
+This isolated visual pass applies a shared smooth shape deformation to the existing authored face, eyes, lips and stubble for detailed ordinary outdoor pedestrians. The lower jaw is narrower, cheeks have subtle identity-dependent variation, and facial depth is slightly reduced below the brow. Surface normals follow the deformation. The shape fades toward the skull and neck contacts; the previous neck, clothing, animations and game logic are retained. Stubble uses a color closer to the skin instead of an opaque almost-black patch. No additional polygons or third-party assets were introduced.
+
+Verification: 1280×720 hidden studio test completed with exit code 0. Added two real close portraits of the same rendered character, time, camera and environment, toggling only the face pass. Existing gait blend and joint-pose checks passed. The visible result has more natural stubble and a narrower jaw, but still has angular chin, stylized fabric, eyes, and other remaining modeling limitations. One identity was visually inspected; all variations and sustained performance were not benchmarked. No photorealism claim.
