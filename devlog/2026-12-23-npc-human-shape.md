@@ -1,0 +1,5 @@
+# NPC clothing silhouette — 2026-12-23
+
+In the isolated native test branch, the close-range ordinary outdoor pedestrian clothing was adjusted to fit less like swollen segmented tubes. The modeled thigh, calf, upper sleeve and forearm sleeve narrow horizontally by 6–18% according to their respective shapes without changing limb lengths, joint centers or the mesh topology. The separate knee connector and mitten-like hands were reduced to better match the clothing. Existing authored materials, face, torso, gait blend, NPC behavior and collision logic are retained. Other character variants continue using their prior geometry. No additional polygons or assets were introduced; previous executable and original game were preserved.
+
+Verification: the 1280×720 isolated studio run completed with exit code 0, including the existing gait and joint-pose checks. Matching before/after rendered images show modestly less bulky sleeves and trousers and smaller knee discontinuity. This is a limited silhouette correction, not a fully skinned new human model, photorealism, or complete seam elimination. Frame rate was not measured in this pass.
