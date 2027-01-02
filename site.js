@@ -141,3 +141,24 @@ reset.onclick=()=>{query.value='';category.value='';filter();query.focus()};
 query.addEventListener('input',filter);
 category.addEventListener('change',filter);
 filter();
+
+// Keep the draft in the controls. Only the form's native GET opens GitHub.
+const idea=one('#ideaForm');
+if(idea){
+  const topic=one('#ideaTopic'),subject=idea.elements.namedItem('title'),message=idea.elements.namedItem('body');
+  function checkDraft(){
+    subject.setCustomValidity(subject.value.trim()?'':'Напиши тему идеи.');
+    message.setCustomValidity(message.value.trim()?'':'Расскажи о своей идее.');
+    one('#ideaCount').textContent=message.value.length+' / '+message.maxLength;
+  }
+  idea.addEventListener('input',checkDraft);
+  window.addEventListener('pageshow',checkDraft);
+  subject.addEventListener('keydown',event=>{
+    if(event.key==='Enter'&&!event.isComposing)event.preventDefault();
+  });
+  idea.addEventListener('formdata',event=>{
+    event.formData.set('title','['+topic.value+'] '+subject.value.trim());
+    event.formData.set('body',message.value.trim());
+  });
+  checkDraft();
+}

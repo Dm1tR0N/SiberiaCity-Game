@@ -12,9 +12,9 @@
 <link rel="icon" href="taiga.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/RussoOne.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="screens/yard.webp" as="image">
-<link rel="stylesheet" href="style.css?v=8a10abeb04bc">
-<script defer src="releases.js?v=757a345c38ab"></script>
-<script defer src="site.js?v=ed153f4adb60"></script>
+<link rel="stylesheet" href="style.css?v=510038ea2ee1">
+<script defer src="releases.js?v=9848c9e6ebaa"></script>
+<script defer src="site.js?v=fbaa223723a1"></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -34,7 +34,7 @@
   <header class="wrap">
     <a class="brand" href="#home"><img src="taiga.svg" alt="" width="47" height="42">СбирьСити</a>
     <nav id="nav" aria-label="Навигация">
-      <a href="#about">Об игре</a><a href="#updates">Обновления</a><a href="guide.html" class="guideNav">Справочник</a><a href="#gallery">Галерея</a>
+      <a href="#about">Об игре</a><a href="#updates">Обновления</a><a href="guide.html" class="guideNav">Справочник</a><a href="#gallery">Галерея</a><a href="#support">Поддержать</a>
     </nav>
     <a class="git" href="https://github.com/Dm1tR0N/SiberiaCity-Game" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub<svg class="external"><use href="#out"/></svg></a>
     <button class="toggle" aria-expanded="false" aria-label="Меню" aria-controls="nav"><svg><use href="#bars"/></svg></button>
@@ -80,6 +80,41 @@
   </div>
   <div class="shortcuts"><a href="guide.html#shortcuts">Клавиши</a><a href="guide.html#fasteners">Тренажёр механика</a><a href="guide.html#donor-parts">Разборка</a><a href="guide.html#money">Чит на деньги</a><a href="guide.html#first-shift">Первая получка</a><a href="guide.html#shop">Свой бизнес</a><a href="guide.html#lan">Игра по сети</a><a href="guide.html#settings">Настройки</a></div>
 </section>
+<section id="support" class="wrap block" aria-labelledby="supportTitle">
+  <div class="sectionHead">
+    <h2 id="supportTitle">Поддержать игру</h2>
+    <a class="booklink" href="https://github.com/Dm1tR0N/SiberiaCity-Game/issues" target="_blank" rel="noopener noreferrer">Посмотреть идеи <svg aria-hidden="true"><use href="#out"/></svg></a>
+  </div>
+  <div class="supportGrid">
+    <aside aria-labelledby="contactTitle">
+      <img src="screens/124-evening.webp" alt="" loading="lazy" width="1920" height="1080">
+      <div>
+        <p class="eyebrow">Личная переписка</p>
+        <h3 id="contactTitle">Написать автору</h3>
+        <p>Если хочешь помочь разработке деньгами, напиши автору СбирьСити в Telegram. На сайте платежей нет.</p>
+        <a class="cta" href="https://t.me/dmitryvldh" target="_blank" rel="noopener noreferrer" aria-label="Написать автору в Telegram, @dmitryvldh">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 21 3l-5 18-5-7-8-3Z M11 14l5-6"/></svg>@dmitryvldh<svg aria-hidden="true"><use href="#out"/></svg>
+        </a>
+      </div>
+    </aside>
+    <form id="ideaForm" action="https://github.com/Dm1tR0N/SiberiaCity-Game/issues/new" method="get" target="_blank" rel="noopener noreferrer" autocomplete="off" aria-labelledby="ideaTitle">
+      <h3 id="ideaTitle">Предложить идею</h3>
+      <div class="ideaFields">
+        <label>Раздел игры
+          <select id="ideaTopic">
+            <option>Мир и жители</option><option>Машины и гараж</option><option>Сюжет</option><option>Работа и бизнес</option><option>Управление</option><option>Графика и звук</option><option>Игра по сети</option><option>Другое</option>
+          </select>
+        </label>
+        <label>Тема<input name="title" required maxlength="72" placeholder="Например, сельская ярмарка"></label>
+      </div>
+      <label><span>Пожелание <span id="ideaCount">До 600 символов</span></span>
+        <textarea name="body" rows="3" required maxlength="600" placeholder="Что добавить в игру? Расскажи, как это работало бы и где пригодилось." aria-describedby="ideaNote"></textarea>
+      </label>
+      <p id="ideaNote">Сайт не сохраняет текст. По кнопке он попадёт в адрес черновика на GitHub. Для публикации войди в GitHub и подтверди отправку там. Идею увидят все, поэтому не указывай личные данные.</p>
+      <button class="cta" type="submit"><svg aria-hidden="true"><use href="#github"/></svg>Открыть черновик на GitHub<svg aria-hidden="true"><use href="#out"/></svg></button>
+    </form>
+  </div>
+</section>
 <section id="about" class="about">
   <div class="wrap story">
     <div><p class="eyebrow">Об игре</p><h2>Снова дома</h2>
@@ -94,7 +129,7 @@
 </section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#home"><img src="taiga.svg" alt="" width="42" height="38">СбирьСити</a>
-<span>Игра в разработке · Windows x64</span><a class="git" href="https://github.com/Dm1tR0N/SiberiaCity-Game" target="_blank" rel="noopener">Проект на GitHub<svg class="external"><use href="#out"/></svg></a></div></footer>
+<span>Игра в разработке · Windows x64</span><a class="supportNav" href="#support">Поддержать</a><a class="git" href="https://github.com/Dm1tR0N/SiberiaCity-Game" target="_blank" rel="noopener">Проект на GitHub<svg class="external"><use href="#out"/></svg></a></div></footer>
 <dialog id="viewer" aria-labelledby="caption"><div class="viewerTop"><h3 id="caption"></h3><button class="round" aria-label="Закрыть" id="close"><svg><use href="#cross"/></svg></button></div>
 <div id="screen"></div>
 <div id="carousel"><button class="round back" aria-label="Предыдущая фотография" data-photo="-1"><svg><use href="#arrow"/></svg></button><span id="photoNo"></span><button class="round" data-photo="1" aria-label="Следующая фотография"><svg><use href="#arrow"/></svg></button></div>
