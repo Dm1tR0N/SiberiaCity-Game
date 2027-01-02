@@ -142,23 +142,78 @@ query.addEventListener('input',filter);
 category.addEventListener('change',filter);
 filter();
 
-// Keep the draft in the controls. Only the form's native GET opens GitHub.
-const idea=one('#ideaForm');
-if(idea){
-  const topic=one('#ideaTopic'),subject=idea.elements.namedItem('title'),message=idea.elements.namedItem('body');
-  function checkDraft(){
-    subject.setCustomValidity(subject.value.trim()?'':'Напиши тему идеи.');
-    message.setCustomValidity(message.value.trim()?'':'Расскажи о своей идее.');
-    one('#ideaCount').textContent=message.value.length+' / '+message.maxLength;
+function setupIdeas(form) {
+  const topic=one('#ideaTopic'),subject=one('#ideaSubject'),message=form.elements.namedItem('text');
+  const counter=one('#ideaCount'),trap=one('#ideaTrap'),status=one('#ideaStatus');
+  const send=one('#ideaSend'),retry=one('#ideaRetry');
+  const chat='https://t.me/dmitryvldh',key=form.dataset.formKey;
+  const connected=/^fk_[A-Za-z0-9_-]{8,128}$/.test(key);
+  let pending=false;
+  const label=connected?'Отправить пожелание':'Открыть в Telegram';
+  if(connected){
+    one('#ideaNote').textContent='Пожелание получит автор игры через Formgong и Telegram. Регистрация не нужна. Не указывай личные данные.';
+    send.textContent=label;
   }
-  idea.addEventListener('input',checkDraft);
-  window.addEventListener('pageshow',checkDraft);
+  function update(){
+    message.setCustomValidity(message.value.trim()?'':'Расскажи о своей идее.');
+    counter.textContent=message.value.length+' / '+message.maxLength;
+    if(!pending){
+      status.textContent='';
+      retry.hidden=true;
+      retry.href=chat;
+    }
+  }
+  function draft(){
+    return ['СбирьСити · '+topic.value,subject.value.trim(),message.value.trim()].filter(Boolean).join('\n');
+  }
+  form.addEventListener('input',update);
+  window.addEventListener('pageshow',update);
   subject.addEventListener('keydown',event=>{
     if(event.key==='Enter'&&!event.isComposing)event.preventDefault();
   });
-  idea.addEventListener('formdata',event=>{
-    event.formData.set('title','['+topic.value+'] '+subject.value.trim());
-    event.formData.set('body',message.value.trim());
+  form.addEventListener('formdata',event=>{
+    event.formData.delete('botcheck');
+    event.formData.set('text',draft());
   });
-  checkDraft();
+  form.addEventListener('submit',async event=>{
+    if(pending||trap.value||!message.value.trim()){
+      event.preventDefault();
+      return;
+    }
+    if(!connected)return;
+    event.preventDefault();
+    const text=draft();
+    pending=true;
+    for(const field of [send,topic,subject,message])field.disabled=true;
+    form.setAttribute('aria-busy','true');
+    send.textContent='Отправляем…';
+    status.textContent='';
+    retry.hidden=true;
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),15000);
+    try{
+      const response=await fetch('https://formgong.com/submit',{
+        method:'POST',credentials:'omit',referrerPolicy:'strict-origin',redirect:'error',
+        signal:controller.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({access_key:key,message:text,botcheck:''})
+      });
+      if(!response.ok||(await response.json()).success!==true)throw new Error('Rejected');
+      form.reset();
+      update();
+      status.textContent='Спасибо! Пожелание принято для передачи автору.';
+    }catch{
+      status.textContent='Подтвердить отправку не удалось. Текст остался в форме. Можно повторить позже или написать автору в Telegram.';
+      retry.href=chat+'?text='+encodeURIComponent(text);
+      retry.hidden=false;
+    }finally{
+      clearTimeout(timer);
+      pending=false;
+      form.removeAttribute('aria-busy');
+      for(const field of [send,topic,subject,message])field.disabled=false;
+      send.textContent=label;
+    }
+  });
+  update();
 }
+const idea=one('#ideaForm');
+if(idea)setupIdeas(idea);

@@ -12,9 +12,9 @@
 <link rel="icon" href="taiga.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/RussoOne.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="screens/yard.webp" as="image">
-<link rel="stylesheet" href="style.css?v=510038ea2ee1">
+<link rel="stylesheet" href="style.css?v=6d4530aeeeac">
 <script defer src="releases.js?v=9848c9e6ebaa"></script>
-<script defer src="site.js?v=fbaa223723a1"></script>
+<script defer src="site.js?v=a1ff0f62a1ef"></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -83,7 +83,7 @@
 <section id="support" class="wrap block" aria-labelledby="supportTitle">
   <div class="sectionHead">
     <h2 id="supportTitle">Поддержать игру</h2>
-    <a class="booklink" href="https://github.com/Dm1tR0N/SiberiaCity-Game/issues" target="_blank" rel="noopener noreferrer">Посмотреть идеи <svg aria-hidden="true"><use href="#out"/></svg></a>
+    <a class="booklink" href="#updates">Дневник разработки <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
   <div class="supportGrid">
     <aside aria-labelledby="contactTitle">
@@ -97,7 +97,7 @@
         </a>
       </div>
     </aside>
-    <form id="ideaForm" action="https://github.com/Dm1tR0N/SiberiaCity-Game/issues/new" method="get" target="_blank" rel="noopener noreferrer" autocomplete="off" aria-labelledby="ideaTitle">
+    <form id="ideaForm" data-form-key="" action="https://t.me/dmitryvldh" method="get" target="_blank" rel="noopener noreferrer" autocomplete="off" aria-labelledby="ideaTitle">
       <h3 id="ideaTitle">Предложить идею</h3>
       <div class="ideaFields">
         <label>Раздел игры
@@ -105,13 +105,16 @@
             <option>Мир и жители</option><option>Машины и гараж</option><option>Сюжет</option><option>Работа и бизнес</option><option>Управление</option><option>Графика и звук</option><option>Игра по сети</option><option>Другое</option>
           </select>
         </label>
-        <label>Тема<input name="title" required maxlength="72" placeholder="Например, сельская ярмарка"></label>
+        <label>Тема · необязательно<input id="ideaSubject" maxlength="72" placeholder="Например, сельская ярмарка"></label>
       </div>
       <label><span>Пожелание <span id="ideaCount">До 600 символов</span></span>
-        <textarea name="body" rows="3" required maxlength="600" placeholder="Что добавить в игру? Расскажи, как это работало бы и где пригодилось." aria-describedby="ideaNote"></textarea>
+        <textarea name="text" rows="4" required maxlength="600" placeholder="Чего тебе не хватает в игре? Расскажи, как это работало бы." aria-describedby="ideaNote"></textarea>
       </label>
-      <p id="ideaNote">Сайт не сохраняет текст. По кнопке он попадёт в адрес черновика на GitHub. Для публикации войди в GitHub и подтверди отправку там. Идею увидят все, поэтому не указывай личные данные.</p>
-      <button class="cta" type="submit"><svg aria-hidden="true"><use href="#github"/></svg>Открыть черновик на GitHub<svg aria-hidden="true"><use href="#out"/></svg></button>
+      <label hidden>Оставь это поле пустым<input id="ideaTrap" name="botcheck" tabindex="-1" autocomplete="off"></label>
+      <p id="ideaNote">Откроется личный чат с автором в Telegram. Проверь текст и нажми «Отправить» в чате. Не указывай личные данные.</p>
+      <button class="cta" type="submit" id="ideaSend">Открыть в Telegram</button>
+      <p id="ideaStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+      <a id="ideaRetry" class="booklink" href="https://t.me/dmitryvldh" target="_blank" rel="noopener noreferrer" hidden>Открыть черновик в Telegram ↗</a>
     </form>
   </div>
 </section>

@@ -230,8 +230,11 @@ footer .supportNav:hover,#support .booklink:hover{text-decoration:underline;text
 #support textarea{resize:vertical;min-height:94px}
 #support textarea::placeholder,#support #ideaNote{color:var(--muted)}
 #support #ideaNote{font-size:14px;line-height:1.5}
-#support form .cta{border:1px solid #ffffff59;background:transparent;color:var(--fg)}
-#support form .cta:hover{border-color:var(--accent);color:var(--accent)}
+#ideaStatus{color:#b0d7b6;line-height:1.55;font-size:15px}
+#ideaStatus:empty{display:none}
+#ideaStatus:has(+a:not([hidden])){color:#ffcca0}
+#support form .cta:disabled{opacity:.68;cursor:progress}
+#support #ideaRetry{white-space:normal;overflow-wrap:anywhere}
 @media(min-width:791px) and (max-width:1060px){
  #home header{gap:17px}
  #home .brand{font-size:21px;gap:7px}
@@ -247,6 +250,7 @@ footer .supportNav:hover,#support .booklink:hover{text-decoration:underline;text
 }
 @media(max-width:790px){
  #support .supportGrid{grid-template-columns:minmax(0,1fr);gap:16px}
+ #support form{grid-row:1}
  #support aside{min-height:328px}
  #support aside>div{padding-top:108px}
  #support aside img{object-position:center 55%}
