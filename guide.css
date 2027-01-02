@@ -8,7 +8,10 @@ header .cheat:hover,.quick a:hover{background:#ffad4c1a;border-color:var(--accen
 .mast{justify-content:space-between;margin:48px 0 25px;align-items:end}
 .mast h1{font-size:clamp(38px,4.4vw,70px);margin:14px 0 0;letter-spacing:-.03em}
 .size,small,#persistence{color:var(--muted);font-size:14px}
-.size{padding-bottom:6px;white-space:nowrap}
+.size{padding-bottom:6px;white-space:nowrap;text-align:right}
+.download{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--accent);font-weight:550;min-height:24px}
+.download svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.download:hover{text-decoration:underline;text-underline-offset:4px}
 .mast span{margin-inline:6px}
 .quick{gap:9px;flex-wrap:wrap;margin-bottom:32px}
 .quick a{padding:9px 14px;background:#ffffff05;border-radius:22px}
@@ -110,7 +113,7 @@ footer a{font-size:14px}
 }
 @media(max-width:670px){
  .mast{display:block;margin-bottom:18px}
- .size{margin-top:10px}
+ .size{margin-top:10px;text-align:left}
  .mast h1{font-size:clamp(31px,8.5vw,47px);max-width:14em}
  header{gap:10px}
  header .return{display:none}
