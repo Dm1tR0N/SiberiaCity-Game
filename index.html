@@ -12,7 +12,7 @@
 <link rel="icon" href="taiga.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/RussoOne.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="screens/yard.webp" as="image">
-<link rel="stylesheet" href="style.css?v=07d4d01b2837">
+<link rel="stylesheet" href="style.css?v=8a10abeb04bc">
 <script defer src="releases.js?v=757a345c38ab"></script>
 <script defer src="site.js?v=ed153f4adb60"></script>
 </head>
@@ -34,7 +34,7 @@
   <header class="wrap">
     <a class="brand" href="#home"><img src="taiga.svg" alt="" width="47" height="42">СбирьСити</a>
     <nav id="nav" aria-label="Навигация">
-      <a href="#about">Об игре</a><a href="#updates">Обновления</a><a href="#gallery">Галерея</a>
+      <a href="#about">Об игре</a><a href="#updates">Обновления</a><a href="guide.html" class="guideNav">Справочник</a><a href="#gallery">Галерея</a>
     </nav>
     <a class="git" href="https://github.com/Dm1tR0N/SiberiaCity-Game" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub<svg class="external"><use href="#out"/></svg></a>
     <button class="toggle" aria-expanded="false" aria-label="Меню" aria-controls="nav"><svg><use href="#bars"/></svg></button>
@@ -45,7 +45,7 @@
     <p>Симулятор жизни в сибирском селе. Родной дом, первая машина и целый мир за околицей.</p>
     <div class="buttons">
       <button class="cta" id="watch"><svg><use href="#play"/></svg>Смотреть видео</button>
-      <a class="more" href="#updates">Дневник разработки<svg><use href="#arrow"/></svg></a>
+      <a class="more" href="guide.html">Как играть<svg><use href="#arrow"/></svg></a>
     </div>
   </div>
   <div class="wrap rail">
@@ -67,6 +67,18 @@
   <div id="feed" class="feed"></div>
   <noscript><a href="https://github.com/Dm1tR0N/SiberiaCity-Game#дневник-разработки">Открыть архив на GitHub</a></noscript>
   <div class="moreFeed"><span class="count" aria-live="polite"></span><button id="older" hidden>Показать ещё <span>↓</span></button><button id="reset" hidden>Сбросить фильтры</button></div>
+</section>
+<section id="manual" class="wrap fieldguide">
+  <div class="sectionHead">
+    <div><p class="eyebrow">Полевой блокнот</p><h2>Как играть</h2></div>
+    <a class="booklink" href="guide.html">Все 25 инструкций <svg><use href="#arrow"/></svg></a>
+  </div>
+  <div class="guideCards">
+    <a href="guide.html#family"><img src="screens/108-mother.webp" alt="" loading="lazy"><div><span>Прохождение</span><h3>Первая встреча<br>с семьёй</h3></div></a>
+    <a href="guide.html#frame-project"><img src="screens/146-chassis.webp" alt="" loading="lazy"><div><span>Мастерская</span><h3>От пустой рамы<br>до первой поездки</h3></div></a>
+    <a href="guide.html#fishing"><img src="screens/109-river.webp" alt="" loading="lazy"><div><span>На природе</span><h3>С берега, с лодки<br>и со льда</h3></div></a>
+  </div>
+  <div class="shortcuts"><a href="guide.html#shortcuts">Клавиши</a><a href="guide.html#donor-parts">Разборка</a><a href="guide.html#money">Чит на деньги</a><a href="guide.html#first-shift">Первая получка</a><a href="guide.html#shop">Свой бизнес</a><a href="guide.html#lan">Игра по сети</a><a href="guide.html#settings">Настройки</a></div>
 </section>
 <section id="about" class="about">
   <div class="wrap story">
