@@ -5,7 +5,7 @@
 **СКОРО ВЫЙДЕТ**  
 Симулятор жизни в сибирском селе · Открытый мир · Windows x64
 
-[**Сайт СбирьСити**](https://dm1tr0n.github.io/SiberiaCity-Game/) · [Поиск по выпускам](https://dm1tr0n.github.io/SiberiaCity-Game/#updates) · [Галерея](https://dm1tr0n.github.io/SiberiaCity-Game/#gallery)
+[**Справочник игрока**](https://dm1tr0n.github.io/SiberiaCity-Game/guide.html) · [**Сайт СбирьСити**](https://dm1tr0n.github.io/SiberiaCity-Game/) · [Поиск по выпускам](https://dm1tr0n.github.io/SiberiaCity-Game/#updates) · [Галерея](https://dm1tr0n.github.io/SiberiaCity-Game/#gallery)
 
 [Об игре](#об-игре) · [За рулём](#за-рулём) · [Жизнь в селе](#жизнь-в-селе) · [Дневник разработки](#дневник-разработки) · [Новый ролик](devlog/2027-01-02-menu.md#дорога-домой)
 
@@ -51,6 +51,12 @@
 | ![Лужи у выезда на улицу](screens/car.webp) | ![Двор зимой](screens/winter.webp) | ![Свет фар на обочине](screens/dusk.webp) |
 
 ## Дневник разработки
+
+### 1.0.52 · Совет механика
+
+Нажми F1 во время работы руками в боксе. Увидишь следующий шаг и состояние каждого крепления. В главном меню та же клавиша открывает справочник игрока.
+
+[Ролик «Первая поездка»](https://dm1tr0n.github.io/SiberiaCity-Game/video/first152.mp4) · [Идеи и поддержка](https://dm1tr0n.github.io/SiberiaCity-Game/#support) · [Посмотреть кадры](devlog/2027-01-02-guide.md) · [Попробовать тренажёр](https://dm1tr0n.github.io/SiberiaCity-Game/guide.html#fasteners)
 
 ### 1.0.51 · Дневник из игры
 
