@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СбирьСити — жизнь в сибирском селе</title>
+<meta name="description" content="Открытый мир СбирьСити. Возвращайся в родное село, обживай дом, собирай машину и отправляйся в путь. Дневник разработки, видео и снимки из игры.">
+<meta name="theme-color" content="#111614">
+<meta property="og:title" content="СбирьСити — жизнь в сибирском селе">
+<meta property="og:description" content="Симулятор жизни в открытом мире. Все выпуски дневника разработки и кадры из игры.">
+<meta property="og:image" content="https://dm1tr0n.github.io/SiberiaCity-Game/screens/yard.webp">
+<link rel="icon" href="taiga.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/RussoOne.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="screens/yard.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="releases.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.63 22.42c.58.1.79-.25.79-.56v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.04-.72.08-.7.08-.7 1.16.08 1.76 1.2 1.76 1.2 1.02 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.55-2.55-.29-5.24-1.27-5.24-5.68 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3.6a1 1 0 0 1 1.6-.8l13 8.3a1 1 0 0 1 0 1.8l-13 8.3a1 1 0 0 1-1.6-.8z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+</defs></svg>
+<a class="skip" href="#updates">К дневнику</a>
+<main>
+<section class="hero" id="home" aria-label="СбирьСити">
+  <img id="scene" class="scene" src="screens/yard.webp" alt="Осенний двор с зелёной машиной у деревянного дома" fetchpriority="high">
+  <header class="wrap">
+    <a class="brand" href="#home"><img src="taiga.svg" alt="" width="47" height="42">СбирьСити</a>
+    <nav id="nav" aria-label="Навигация">
+      <a href="#about">Об игре</a><a href="#updates">Обновления</a><a href="#gallery">Галерея</a>
+    </nav>
+    <a class="git" href="https://github.com/Dm1tR0N/SiberiaCity-Game" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub<svg class="external"><use href="#out"/></svg></a>
+    <button class="toggle" aria-expanded="false" aria-label="Меню" aria-controls="nav"><svg><use href="#bars"/></svg></button>
+  </header>
+  <div class="wrap lead">
+    <div class="label"><i></i>Скоро выйдет<span></span>Windows x64</div>
+    <h1>СбирьСити</h1>
+    <p>Симулятор жизни в сибирском селе. Родной дом, первая машина и целый мир за околицей.</p>
+    <div class="buttons">
+      <button class="cta" id="watch"><svg><use href="#play"/></svg>Смотреть видео</button>
+      <a class="more" href="#updates">Дневник разработки<svg><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap rail">
+    <span class="place"><svg><use href="#pin"/></svg><span id="place" aria-live="polite">Кожевниково · Томская область</span></span>
+    <div class="paging"><span id="number">01</span><div class="track"><i></i></div><span class="dim">04</span>
+      <button class="round back" data-turn="-1" aria-label="Предыдущий кадр"><svg><use href="#arrow"/></svg></button>
+      <button class="round" data-turn="1" aria-label="Следующий кадр"><svg><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+<section class="wrap block" id="updates">
+  <div class="sectionHead">
+    <h2>Обновления</h2>
+    <div class="tools">
+      <label class="find"><svg><use href="#search"/></svg><input id="query" type="search" autocomplete="off" placeholder="Поиск по дневнику" aria-label="Поиск по дневнику, теме или версии"></label>
+      <select aria-label="Тема обновления" id="category"><option value="">Все темы</option></select>
+    </div>
+  </div>
+  <div id="feed" class="feed"></div>
+  <noscript><a href="https://github.com/Dm1tR0N/SiberiaCity-Game#дневник-разработки">Открыть архив на GitHub</a></noscript>
+  <div class="moreFeed"><span class="count" aria-live="polite"></span><button id="older" hidden>Показать ещё <span>↓</span></button><button id="reset" hidden>Сбросить фильтры</button></div>
+</section>
+<section id="about" class="about">
+  <div class="wrap story">
+    <div><p class="eyebrow">Об игре</p><h2>Снова дома</h2>
+    <p>Ты возвращаешься в село, где все друг друга знают. У родителей можно пожить первое время, знакомые подкинут работу, а во дворе ждёт машина.</p>
+    <p>На первую зарплату хватит на резину или на ремонт крыши. Вечером обещают снег. Куда поедешь сначала?</p></div>
+    <div class="visual"><img src="screens/135-porch.webp" alt="Деревянный дом и двор в селе" loading="lazy" width="720" height="405"></div>
+  </div>
+</section>
+<section class="wrap block" id="gallery">
+  <div class="sectionHead"><h2>Кадры из игры</h2><span class="count">Нажми на снимок, чтобы увеличить</span></div>
+  <div id="photos" class="photos"></div>
+</section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#home"><img src="taiga.svg" alt="" width="42" height="38">СбирьСити</a>
+<span>Игра в разработке · Windows x64</span><a class="git" href="https://github.com/Dm1tR0N/SiberiaCity-Game" target="_blank" rel="noopener">Проект на GitHub<svg class="external"><use href="#out"/></svg></a></div></footer>
+<dialog id="viewer" aria-labelledby="caption"><div class="viewerTop"><h3 id="caption"></h3><button class="round" aria-label="Закрыть" id="close"><svg><use href="#cross"/></svg></button></div>
+<div id="screen"></div>
+<div id="carousel"><button class="round back" aria-label="Предыдущая фотография" data-photo="-1"><svg><use href="#arrow"/></svg></button><span id="photoNo"></span><button class="round" data-photo="1" aria-label="Следующая фотография"><svg><use href="#arrow"/></svg></button></div>
+</dialog>
+</body></html>
