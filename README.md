@@ -5,6 +5,8 @@
 **СКОРО ВЫЙДЕТ**  
 Симулятор жизни в сибирском селе · Открытый мир · Windows x64
 
+[**Сайт СбирьСити**](https://dm1tr0n.github.io/SiberiaCity-Game/) · [Поиск по выпускам](https://dm1tr0n.github.io/SiberiaCity-Game/#updates) · [Галерея](https://dm1tr0n.github.io/SiberiaCity-Game/#gallery)
+
 [Об игре](#об-игре) · [За рулём](#за-рулём) · [Жизнь в селе](#жизнь-в-селе) · [Дневник разработки](#дневник-разработки) · [Новый ролик](devlog/2027-01-02-menu.md#дорога-домой)
 
 </div>
