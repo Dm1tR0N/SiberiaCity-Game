@@ -5,8 +5,8 @@
 <meta name="description" content="Гараж, тюнинг, работа, прохождение и чит на деньги. Пошаговые руководства игрока СбирьСити с подсказками и комбинациями клавиш.">
 <meta name="theme-color" content="#101413"><link rel="icon" href="taiga.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/GolosText.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=8a10abeb04bc"><link rel="stylesheet" href="guide.css?v=dfc818f74c5c">
-<script defer src="guide.js?v=ae473cc9cf26"></script></head><body>
+<link rel="stylesheet" href="style.css?v=8a10abeb04bc"><link rel="stylesheet" href="guide.css?v=71a31217d2d0">
+<script defer src="guide.js?v=6f1791b3710d"></script></head><body>
 <svg width="0" height="0" aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -22,8 +22,8 @@
 <header class="wrap"><a class="brand" href="./"><img src="taiga.svg" width="47" height="42" alt="">СбирьСити</a>
 <a class="return" href="./#updates">Обновления</a><a class="cheat" href="#money">Чит на деньги <svg><use href="#arrow"/></svg></a></header>
 <main class="wrap"><div class="mast"><div><p class="eyebrow">Полевой блокнот <span>·</span> 1.0.52</p>
-<h1>Справочник игрока</h1></div><p class="size">25 инструкций <span>·</span> 131 шагов</p></div>
-<div class="quick"><a href="#first-steps">С чего начать</a><a href="#shortcuts">Клавиши</a><a href="#frame-project">Собрать машину</a><a href="#donor-parts">Разборка</a><a href="#family">Прохождение</a><a href="#lan">Игра по сети</a></div>
+<h1>Справочник игрока</h1></div><p class="size">25 инструкций <span>·</span> 131 шаг</p></div>
+<div class="quick"><a href="#first-steps">С чего начать</a><a href="#shortcuts">Клавиши</a><a href="#frame-project">Собрать машину</a><a href="#fasteners">Тренажёр</a><a href="#donor-parts">Разборка</a><a href="#family">Прохождение</a><a href="#lan">Игра по сети</a></div>
 <div class="layout"><aside>
 <button id="topics" aria-expanded="false" aria-controls="catalog">Все инструкции <b>＋</b></button>
 <div id="catalog"><label class="find"><svg><use href="#search"/></svg><input id="lookup" autocomplete="off" type="search" aria-label="Найти инструкцию" placeholder="Что хочешь сделать?"><kbd>/</kbd></label>
@@ -174,7 +174,16 @@
 <div class="ends"><button class="share"><svg><use href="#out"/></svg>Скопировать ссылку</button><a class="next" href="#fasteners">Дальше · Болты и трещотка <svg><use href="#arrow"/></svg></a></div></article>
 <article id="fasteners" aria-labelledby="h-fasteners">
 <div class="cover"><img loading="lazy" src="screens/147-ratchet.webp" width="800" height="450" alt=""><div><p class="eyebrow">14 &nbsp; / &nbsp; Гараж</p><h2 id="h-fasteners" tabindex="-1">Как затянуть все болты по схеме</h2></div></div>
-<p class="intro">Один щелчок меняет крепление на один шаг. Пройди сборку и разборку в боксе № 7 от первого лица.</p>
+<p class="intro">Один щелчок меняет крепление на один шаг. Пройди сборку и разборку в боксе № 7 от первого лица.</p><section class="trainer" aria-labelledby="trTitle">
+<div class="trHeading"><h3 id="trTitle">Попробуй затянуть колесо</h3><span>Тренажёр</span></div>
+<p>Нажми на каждый номер один раз, чтобы наживить крепёж. Затем затяни его по схеме. Здесь действуют игровые значения.</p>
+<div class="carChoice" role="group" aria-label="Выбери машину"><button aria-pressed="true" data-pattern="5">Ладога Поле</button><button aria-pressed="false" data-pattern="6">Уралес Бухта</button></div>
+<div class="training">
+<div id="rim" role="group" aria-label="Крепления колеса"><span id="hub"></span></div>
+<div class="trData">
+<span class="trSpecs" id="trSpecs"></span><h4 id="trPhase"></h4><div id="trOrder" aria-label="Порядок затяжки"></div>
+<p id="trHint" role="status"></p><button class="restart">Начать заново</button>
+</div></div></section>
 <div class="meta"><span class="meter" aria-live="polite">Пройдено 0 из 6</span><progress value="0" max="6"></progress><button class="clear" disabled>Сбросить</button></div>
 <div class="steps"><label class="step"><input type="checkbox" aria-label="Шаг 1 пройден"><span class="num" aria-hidden="true">01</span><span>Нажми <kbd>F1</kbd> в режиме «Работать руками». Подсказка справа показывает следующий шаг. На шкале серый сегмент означает снятый крепёж, жёлтый — наживлённый или ослабленный, зелёный — затянутый.</span></label><label class="step"><input type="checkbox" aria-label="Шаг 2 пройден"><span class="num" aria-hidden="true">02</span><span>Когда деталь встала на место, подойди к красной тележке и нажми 1. Вверху справа сравни выбранный размер головки и момент с требуемыми. На <kbd>K</kbd> можно переключить автоподбор.</span></label><label class="step"><input type="checkbox" aria-label="Шаг 3 пройден"><span class="num" aria-hidden="true">03</span><span>В ручном режиме держи левый <kbd>Shift</kbd> и крути колесо мыши для выбора головки. Левый <kbd>Alt</kbd> с колесом меняет момент по единице, а вместе с левым <kbd>Shift</kbd> — по десять.</span></label><label class="step"><input type="checkbox" aria-label="Шаг 4 пройден"><span class="num" aria-hidden="true">04</span><span>Наведи прицел на пронумерованный болт. <kbd>ЛКМ</kbd> наживляет его. Прежде чем затягивать колесо, наживи все крепления. Дождись, пока закончится движение ключа.</span></label><label class="step"><input type="checkbox" aria-label="Шаг 5 пройден"><span class="num" aria-hidden="true">05</span><span>Продолжи с номера, который показывает совет механика. На пятиболтовом колесе порядок 1 → 3 → 5 → 2 → 4. На шестиболтовом — 1 → 4 → 2 → 5 → 3 → 6. Для детали с десятью креплениями, требующей затяжки по схеме, — 5 → 6 → 4 → 7 → 3 → 8 → 2 → 9 → 1 → 10.</span></label><label class="step"><input type="checkbox" aria-label="Шаг 6 пройден"><span class="num" aria-hidden="true">06</span><span>Для снятия детали наведи прицел на крепление. Первый щелчок <kbd>ПКМ</kbd> ослабляет его, второй выкручивает. Когда крепежа не останется, наведи прицел на саму деталь и ещё раз нажми <kbd>ПКМ</kbd>.</span></label></div>
 

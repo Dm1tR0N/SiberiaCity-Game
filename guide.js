@@ -111,3 +111,56 @@ budget.onsubmit=e=>e.preventDefault();
 recalc();
 show(location.hash.length>1&&location.hash!=='#reader');
 document.body.classList.add('ready');
+
+// This practice wheel uses the same fastener numbering as the two in-game axles.
+const patterns={5:{order:[1,3,5,2,4],mm:19,torque:108},6:{order:[1,4,2,5,3,6],mm:22,torque:135}};
+const rim=find('#rim'), hub=find('#hub'), statusLine=find('#trHint');
+let currentPattern, bolts;
+function turnBolt(values,order,n){
+  if(values[n-1]===2)return 'Уже затянуто. Следуй подсказке под схемой.';
+  if(values.includes(0)){
+    if(values[n-1]!==0)return 'Сначала наживи остальные крепления.';
+    values[n-1]=1;
+  }else{
+    const next=order.find(k=>values[k-1]===1);
+    if(next!==n)return 'Нарушена схема. Сейчас нужен № '+next+'.';
+    values[n-1]=2;
+  }
+  return '';
+}
+function syncRim(message=''){
+  const n=bolts.length, pending=bolts.filter(x=>x===0).length;
+  const done=bolts.filter(x=>x===2).length;
+  const next=pending?0:currentPattern.order.find(k=>bolts[k-1]===1);
+  hub.textContent=(pending?n-pending:done)+' / '+n;
+  find('#trPhase').textContent=pending?'1. Наживи весь комплект':done<n?'2. Затяни по схеме':'Колесо закреплено';
+  list('button',rim).forEach((b,i)=>{
+    const state=bolts[i];
+    b.className='stud step'+state+(next===i+1?' suggested':'');
+    b.setAttribute('aria-label','Крепление '+(i+1)+' · '+['снято','наживлено','затянуто'][state]);
+  });
+  list('#trOrder span').forEach((s,i)=>s.className=i<done?'tight':!pending&&i===done?'now':'');
+  statusLine.textContent=message||(pending?'Выбирай любой серый номер.':next?'Затяни крепление № '+next+'.':'Готово. Попробуй другую машину.');
+}
+function selectWheel(n){
+  bolts=Array(n).fill(0);
+  currentPattern=patterns[n];
+  find('#trSpecs').textContent='Головка '+currentPattern.mm+' мм · '+currentPattern.torque+' Н·м';
+  for(const button of list('[data-pattern]'))button.setAttribute('aria-pressed',String(+button.dataset.pattern===n));
+  rim.replaceChildren(hub);
+  find('#trOrder').replaceChildren(...currentPattern.order.map(number=>{
+    const span=document.createElement('span');span.textContent=number;return span;
+  }));
+  for(let i=0;i<n;++i){
+    const b=document.createElement('button'), angle=i*2*Math.PI/n;
+    b.textContent=i+1;b.style.left=(50+30*Math.sin(angle))+'%';b.style.top=(50-30*Math.cos(angle))+'%';
+    b.onclick=()=>syncRim(turnBolt(bolts,currentPattern.order,i+1));
+    rim.append(b);
+  }
+  syncRim();
+}
+for(const button of list('[data-pattern]'))button.onclick=()=>{
+  if(+button.dataset.pattern!==bolts.length)selectWheel(+button.dataset.pattern);
+};
+find('.restart').onclick=()=>selectWheel(bolts.length);
+selectWheel(5);

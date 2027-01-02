@@ -66,6 +66,33 @@ output{color:var(--accent);font-weight:700;font-size:24px}
 .manualLink{width:100%;padding:14px;border:1px solid var(--line)}
 .clip summary{color:var(--accent);list-style:none;padding:17px 0 0;cursor:pointer;font-weight:600}
 .clip video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;margin-top:16px;border-radius:10px}
+.price select{max-width:none;min-width:158px}
+.trainer{border:1px solid var(--line);border-radius:15px;background:#19221f;padding:clamp(16px,2.4vw,27px);margin:22px 0}
+.trHeading,.carChoice,.training,#trOrder{display:flex;align-items:center;gap:12px}
+.trHeading{justify-content:space-between;flex-wrap:wrap}
+.trHeading h3{font-size:21px}
+.trHeading span,.trSpecs{color:var(--accent);font-size:14px;font-weight:600}
+.trainer p{font-size:15px;margin-top:8px;color:#cad3cd}
+.carChoice{margin-top:19px;flex-wrap:wrap;gap:8px}
+.carChoice button,.restart{border:1px solid #ffffff3d;border-radius:8px;font-size:14px;min-height:42px;padding:7px 15px}
+.carChoice button[aria-pressed=true]{color:#1b201d;background:var(--accent);border-color:transparent;font-weight:650}
+.training{gap:clamp(24px,3vw,54px);margin-top:27px}
+#rim{position:relative;width:min(256px,100%);aspect-ratio:1;flex-shrink:0;display:grid;place-items:center;isolation:isolate;border-radius:50%;box-shadow:0 12px 25px #0005,inset 0 0 0 3px #363c3b,inset 0 0 0 11px #101515;background:repeating-conic-gradient(#282d2b 0deg 4deg,#131815 4deg 6deg)}
+#rim:before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,#262c2a 16%,#515a55 19%,#212927 43%,#444c46 58%,#1a201e 65%,#78817b 68%,#252a27 69%);border:2px solid #737971;z-index:-1}
+#hub{color:#d7e2db;font-size:13px;font-weight:600}
+.stud{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;font-weight:700;background:#404a48;box-shadow:0 3px 4px #08100b85,inset 0 0 0 2px #8f999580}
+.stud:hover,.restart:hover{outline:2px solid var(--accent)}
+.stud.step1,#trOrder .now{background:var(--accent);color:#251c12}
+.stud.step2,#trOrder .tight{background:#96d6ae;color:#14311b}
+.stud.suggested{outline:2px solid white;outline-offset:3px}
+.trData h4{font-size:19px;margin:9px 0 13px}
+#trOrder{gap:5px}
+#trOrder span{min-width:27px;height:30px;display:grid;place-items:center;background:#39443e;border-radius:6px;font-size:14px}
+#trHint{min-height:52px}
+@media(max-width:1140px) and (min-width:951px),(max-width:680px){
+ .training{flex-direction:column;align-items:center}.trData{width:100%}.carChoice button{font-size:13px;padding:6px 9px}
+}
+@media print{.trainer{display:none}}
 footer a{font-size:14px}
 @media(max-width:950px){
  .size{font-size:13px}
