@@ -48,9 +48,11 @@ function present(title,content,isPhoto){
   one('#carousel').hidden=!isPhoto;
   if(!viewer.open)viewer.showModal();
 }
-function movie(url,title){
+function movie(url,title,poster){
   const film=el('video');
-  film.controls=true;film.playsInline=true;film.preload='none';
+  film.controls=true;film.playsInline=true;film.preload='auto';
+  film.poster=poster;
+  film.setAttribute('aria-label',title);
   film.src=url;
   film.onerror=()=>{
     if(!film.isConnected)return;
@@ -62,7 +64,7 @@ function movie(url,title){
   present(title,film,false);
   film.play().catch(()=>{});
 }
-one('#watch').onclick=()=>movie('video/'+scenes[scene][3]+'.mp4',scenes[scene][4]);
+one('#watch').onclick=()=>movie('video/'+scenes[scene][3]+'.mp4',scenes[scene][4],one('#scene').src);
 one('#close').onclick=()=>viewer.close();
 viewer.addEventListener('click',ev=>{if(ev.target===viewer)viewer.close()});
 viewer.addEventListener('close',()=>{screenBox.replaceChildren()});
@@ -107,7 +109,7 @@ function post(a){
   card.append(meta,h,el('p','',a.summary));
   if(a.video){
     const play=el('button','vid');play.setAttribute('aria-label','Смотреть видео «'+a.title+'»');
-    icon(play,'play');play.onclick=()=>movie(a.video,a.title);card.append(play);
+    icon(play,'play');play.onclick=()=>movie(a.video,a.title,image.src);card.append(play);
   }
   return card;
 }
@@ -122,10 +124,13 @@ function more(){
   reset.hidden=!query.value&&!category.value;
 }
 function filter(){
-  const terms=clean(query.value).split(/\s+/).filter(Boolean);
+  const search=clean(query.value);
+  const version=search.match(/^v?(\d+\.\d+(?:\.\d+)?)$/);
+  const terms=search.split(/\s+/).filter(Boolean);
   results=entries.filter(a=>{
     if(category.value&&category.value!==a.category)return false;
-    const text=clean([a.title,a.summary,a.category,a.version?'v'+a.version:'',a.date].join(' '));
+    if(version)return a.version===version[1];
+    const text=clean([a.title,a.summary,a.category,a.tags,a.version?'v'+a.version:'',a.date].join(' '));
     return terms.every(t=>text.includes(t));
   });
   feed.replaceChildren();shown=0;more();

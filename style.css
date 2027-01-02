@@ -167,6 +167,8 @@ dialog::backdrop{background:#030807ed}
  .sectionHead{margin-bottom:20px}
  .story div>p:not(.eyebrow){font-size:16px}
  .count{font-size:13px}
+ .moreFeed{flex-wrap:wrap}
+ .moreFeed .count{flex-basis:100%}
  .moreFeed button{padding:0 10px!important}
  .card p{margin-top:7px}
  .viewerTop h3{font-size:15px}
